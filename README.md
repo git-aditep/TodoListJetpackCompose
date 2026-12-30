@@ -70,7 +70,7 @@ fun ToDoListScreen(<br>
     onRefresh: () -> Unit        // Callback เมื่อทำการ Refresh หน้าจอ<br>
 )<br>
 
-// --- State Management ---
+// --- State Management ---<br>
 val tasks by viewModel.tasks.collectAsState()                    // รายการงานทั้งหมด<br>
 val completedCount by viewModel.completedCount.collectAsState()  // จำนวนงานที่เสร็จแล้ว<br>
 val isDarkMode by viewModel.isDarkMode.collectAsState()          // สถานะ Dark Mode<br>
