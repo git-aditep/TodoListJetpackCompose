@@ -15,11 +15,11 @@ STEP 1 - เริ่มต้นที่ไฟล์ MainActivity.kt<br>
 CODE :
 
 ```
-     /**
-     * Composable สำหรับโครงสร้าง Scaffold และการจัดการ Navigation
-     */
-    @Composable
-    private fun TodoAppContent(viewModel: TaskViewModel) {
+/**
+* Composable สำหรับโครงสร้าง Scaffold และการจัดการ Navigation
+*/
+@Composable
+private fun TodoAppContent(viewModel: TaskViewModel) {
         Scaffold(
             modifier = Modifier
                 .fillMaxSize()
@@ -36,7 +36,7 @@ CODE :
             }
             Log.d("MainActivity", "Padding: $innerPadding")
         }
-    }
+}
 ```
 มี Parameters ส่งเข้าไปใน ToDoListScreen ทั้งหมด 4 Parameters ตามโค้ดด้านบน<br>
 ส่วน Scaffold ใน Jetpack Compose คือ Composable ที่ทำหน้าที่เป็นโครงสร้างหลักของหน้าจอตามหลัก Material Design<br> 
