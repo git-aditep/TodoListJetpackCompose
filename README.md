@@ -108,20 +108,20 @@ val tasks: StateFlow<List<Task>> = _tasks.asStateFlow()
 * อัปเดตสถานะการเสร็จสิ้นของงาน<br>
 */<br><br>
 
-init {
-		viewModelScope.launch {
-			try {
-					db.taskDao().selectAllTasks()
-					.asFlow()
-					.collect { result ->
-					_tasks.value = result
-					}
-			} catch (e: Exception) {
-				Log.e("TAG", e.message.toString())
-			}
-		}
-	}
-
+init {  
+		viewModelScope.launch {  
+			try {  
+					db.taskDao().selectAllTasks()  
+					.asFlow()  
+					.collect { result ->  
+					_tasks.value = result  
+					}  
+			} catch (e: Exception) {  
+				Log.e("TAG", e.message.toString())  
+			}  
+		}  
+	}  
+  
 Link : https://github.com/git-aditep/TodoListJetpackCompose/blob/master/app/src/main/java/com/example/todolistjetpackcompose/viewModel/TaskViewModel.kt
 
 STEP 4 - RoomDatabase ( AppDatabase.kt, Task.kt, TaskDao.kt )
