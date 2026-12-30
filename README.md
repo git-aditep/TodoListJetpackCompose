@@ -63,12 +63,12 @@ STEP 2 - ToDoListScreen.kt
 
 CODE : 
 
-fun ToDoListScreen(
-    viewModel: TaskViewModel,
-    onAddTask: () -> Unit,       // Callback เมื่อกดปุ่มเพิ่มงาน
-    onTaskClick: (Task) -> Unit, // Callback เมื่อคลิกที่รายการงานเพื่อดูรายละเอียด
-    onRefresh: () -> Unit        // Callback เมื่อทำการ Refresh หน้าจอ
-)
+fun ToDoListScreen(<br>
+    viewModel: TaskViewModel,<br>
+    onAddTask: () -> Unit,       // Callback เมื่อกดปุ่มเพิ่มงาน<br>
+    onTaskClick: (Task) -> Unit, // Callback เมื่อคลิกที่รายการงานเพื่อดูรายละเอียด<br>
+    onRefresh: () -> Unit        // Callback เมื่อทำการ Refresh หน้าจอ<br>
+)<br>
 
 // --- State Management ---
 val tasks by viewModel.tasks.collectAsState()                    // รายการงานทั้งหมด<br>
