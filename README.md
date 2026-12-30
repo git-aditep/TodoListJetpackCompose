@@ -108,17 +108,17 @@ val tasks: StateFlow<List<Task>> = _tasks.asStateFlow()
 */<br><br>
 
 init {<br>
-   viewModelScope.launch {<br>
-      try {<br>
-         db.taskDao().selectAllTasks()<br>
-         .asFlow()<br>
-         .collect { result -><br>
-            _tasks.value = result<br>
-         }<br>
-      } catch (e: Exception) {<br>
-         Log.e("TAG", e.message.toString())<br>
-      }<br>
-   }<br>
+     viewModelScope.launch {<br>
+          try {<br>
+               db.taskDao().selectAllTasks()<br>
+               .asFlow()<br>
+                    .collect { result -><br>
+                      _tasks.value = result<br>
+                    }<br>
+               } catch (e: Exception) {<br>
+               Log.e("TAG", e.message.toString())<br>
+          }<br>
+     }<br>
 }<br><br>
 
 Link : https://github.com/git-aditep/TodoListJetpackCompose/blob/master/app/src/main/java/com/example/todolistjetpackcompose/viewModel/TaskViewModel.kt
