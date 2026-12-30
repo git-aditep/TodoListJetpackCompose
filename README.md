@@ -13,7 +13,7 @@ Jetpack Compose คือชุดเครื่องมือสร้าง�
 ตัวอย่าง Composable Function (ฟังก์ชั่นที่มี @Composable อยู่ด้านบน)<br>
 
 CODE :
-
+```
      /**
      * Composable สำหรับโครงสร้าง Scaffold และการจัดการ Navigation
      */
@@ -36,7 +36,7 @@ CODE :
             Log.d("MainActivity", "Padding: $innerPadding")
         }
     }
-
+```
 มี Parameters ส่งเข้าไปใน ToDoListScreen ทั้งหมด 4 Parameters ตามโค้ดด้านบน<br>
 ส่วน Scaffold ใน Jetpack Compose คือ Composable <br>
 ที่ทำหน้าที่เป็นโครงสร้างหลักของหน้าจอตามหลัก Material Design<br> 
@@ -62,7 +62,7 @@ STEP 2 - ToDoListScreen.kt
 และยังมี Callback Functions ให้ใช้งานอีกด้วย<br>
 
 CODE : 
-
+```
 fun ToDoListScreen(<br>
     viewModel: TaskViewModel,<br>
     onAddTask: () -> Unit,       // Callback เมื่อกดปุ่มเพิ่มงาน<br>
@@ -75,7 +75,7 @@ val tasks by viewModel.tasks.collectAsState()                    // รายก
 val completedCount by viewModel.completedCount.collectAsState()  // จำนวนงานที่เสร็จแล้ว<br>
 val isDarkMode by viewModel.isDarkMode.collectAsState()          // สถานะ Dark Mode<br>
 var selectedFilter by remember { mutableStateOf("All") }         // ตัวกรองหมวดหมู่ที่เลือก<br>
-
+```
 ตัวอย่างโค้ดในโปรเจคมีการเรียกใช้งานฟังก์ชั่นภายใน viewModel ดังนี้ : <br><br>
 
 viewModel.updateTaskStatus(id, checked) // สำหรับอัพเดท status ของงานที่จดไว้<br><br>
@@ -107,21 +107,21 @@ val tasks: StateFlow<List<Task>> = _tasks.asStateFlow()
 /**<br>
 * อัปเดตสถานะการเสร็จสิ้นของงาน<br>
 */<br><br>
-
-```init {  
-		```viewModelScope.launch {  
-			```try {  
-					```db.taskDao().selectAllTasks() 
-					```.asFlow()  
-					```.collect { result ->  
-					```_tasks.value = result  
-					```}  
-			```} catch (e: Exception) {  
-				```Log.e("TAG", e.message.toString())  
-			```}  
-		```}  
-	```}  
-	
+```
+init {  
+		viewModelScope.launch {  
+			try {  
+					db.taskDao().selectAllTasks() 
+					.asFlow()  
+					.collect { result ->  
+					_tasks.value = result  
+					}  
+			} catch (e: Exception) {  
+				Log.e("TAG", e.message.toString())  
+			}  
+		}  
+	}  
+```
   
 Link : https://github.com/git-aditep/TodoListJetpackCompose/blob/master/app/src/main/java/com/example/todolistjetpackcompose/viewModel/TaskViewModel.kt
 
