@@ -134,6 +134,3 @@ TaskDao : สำหรับทำการ CRUD กับ Room Database (ฐา
 Activity --> Screen --> ViewModel --> Database --> ViewModel --> Screen 
 
 Link : https://github.com/git-aditep/TodoListJetpackCompose/tree/master/app/src/main/java/com/example/todolistjetpackcompose/roomDatabase
-
-GitJub : ToDoList App Jetpack Compose
-
