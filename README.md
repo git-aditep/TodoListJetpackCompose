@@ -4,7 +4,7 @@ TodoList Android app using Kotlin Jetpack Compose
 
 STEP 1 - เริ่มต้นที่ไฟล์ MainActivity.kt
 
-Jetpack Compose คือชุดเครื่องมือสร้างหน้าตาแอป (UI toolkit) ยุคใหม่ของ Google 
+Jetpack Compose คือชุดเครื่องมือสร้างหน้าตาแอป (UI toolkit) ยุคใหม่ของ Google <br>
 สำหรับพัฒนาแอป Android แบบเนทีฟด้วยภาษา Kotlin แทนการแยกเขียนเลย์เอาต์ด้วย XML 
 และคอยเรียกอัปเดต View ทีละจุดแบบเดิม
 
