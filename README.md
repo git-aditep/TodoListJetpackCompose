@@ -63,20 +63,22 @@ STEP 2 - ToDoListScreen.kt
 
 CODE : 
 ```
-fun ToDoListScreen(<br>
-    viewModel: TaskViewModel,<br>
-    onAddTask: () -> Unit,       // Callback เมื่อกดปุ่มเพิ่มงาน<br>
-    onTaskClick: (Task) -> Unit, // Callback เมื่อคลิกที่รายการงานเพื่อดูรายละเอียด<br>
-    onRefresh: () -> Unit        // Callback เมื่อทำการ Refresh หน้าจอ<br>
-)<br>
+fun ToDoListScreen(
+    viewModel: TaskViewModel,
+    onAddTask: () -> Unit,       // Callback เมื่อกดปุ่มเพิ่มงาน
+    onTaskClick: (Task) -> Unit, // Callback เมื่อคลิกที่รายการงานเพื่อดูรายละเอียด
+    onRefresh: () -> Unit        // Callback เมื่อทำการ Refresh หน้าจอ
+)
+```
 
+```
 // --- State Management ---<br>
 val tasks by viewModel.tasks.collectAsState()                    // รายการงานทั้งหมด<br>
 val completedCount by viewModel.completedCount.collectAsState()  // จำนวนงานที่เสร็จแล้ว<br>
 val isDarkMode by viewModel.isDarkMode.collectAsState()          // สถานะ Dark Mode<br>
 var selectedFilter by remember { mutableStateOf("All") }         // ตัวกรองหมวดหมู่ที่เลือก<br>
 ```
-ตัวอย่างโค้ดในโปรเจคมีการเรียกใช้งานฟังก์ชั่นภายใน viewModel ดังนี้ : <br><br>
+ตัวอย่างโค้ดในโปรเจคมีการเรียกใช้งานฟังก์ชั่นภายใน viewModel ดังนี้ :
 
 viewModel.updateTaskStatus(id, checked) // สำหรับอัพเดท status ของงานที่จดไว้<br><br>
 
