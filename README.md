@@ -108,17 +108,17 @@ val tasks: StateFlow<List<Task>> = _tasks.asStateFlow()
 
 ```
 init {  
-	viewModelScope.launch {  
-		try {  
-			db.taskDao().selectAllTasks() 
-				.asFlow()  
-				.collect { result ->  
-					_tasks.value = result  
-				}  
-		} catch (e: Exception) {  
-			Log.e("TAG", e.message.toString())  
-		}  
-	}  
+   viewModelScope.launch {  
+      try {  
+         db.taskDao().selectAllTasks() 
+         .asFlow()  
+         .collect { result ->  
+            _tasks.value = result  
+         }  
+      } catch (e: Exception) {  
+         Log.e("TAG", e.message.toString())  
+      }  
+   }  
 }  
 ```
   
