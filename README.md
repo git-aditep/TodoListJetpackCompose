@@ -104,23 +104,22 @@ val tasks: StateFlow<List<Task>> = _tasks.asStateFlow()
 ( init คือฟังก์ชั่นที่ทำงานอันดับแรกใน ViewModel )
 
 
-/**<br>
-* อัปเดตสถานะการเสร็จสิ้นของงาน<br>
-*/<br><br>
+อัปเดตสถานะการเสร็จสิ้นของงาน<br>
+
 ```
 init {  
-		viewModelScope.launch {  
-			try {  
-					db.taskDao().selectAllTasks() 
-					.asFlow()  
-					.collect { result ->  
+	viewModelScope.launch {  
+		try {  
+			db.taskDao().selectAllTasks() 
+				.asFlow()  
+				.collect { result ->  
 					_tasks.value = result  
-					}  
-			} catch (e: Exception) {  
-				Log.e("TAG", e.message.toString())  
-			}  
+				}  
+		} catch (e: Exception) {  
+			Log.e("TAG", e.message.toString())  
 		}  
 	}  
+}  
 ```
   
 Link : https://github.com/git-aditep/TodoListJetpackCompose/blob/master/app/src/main/java/com/example/todolistjetpackcompose/viewModel/TaskViewModel.kt
