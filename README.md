@@ -1,18 +1,19 @@
 Free Source code<br>
 TodoList Android app using Kotlin Jetpack Compose<br><br>
 
-STEP 1 - เริ่มต้นที่ไฟล์ MainActivity.kt<br>
-
 Jetpack Compose คือชุดเครื่องมือสร้างหน้าตาแอป (UI toolkit) ยุคใหม่ของ Google <br>
-สำหรับพัฒนาแอป Android แบบเนทีฟด้วยภาษา Kotlin แทนการแยกเขียนเลย์เอาต์ด้วย XML <br>
+สำหรับพัฒนาแอป Android แบบเนทีฟด้วยภาษา Kotlin แทนการแยกเขียนเลย์เอาต์ด้วย XML
 และคอยเรียกอัปเดต View ทีละจุดแบบเดิม<br>
 
-สรุปง่ายๆคือใช้ภาษา Kotlin เพียงภาษาเดียวในการพัฒนาแอพ Android<br><br>
+สรุปง่ายๆคือใช้ภาษา Kotlin เพียงภาษาเดียวในการพัฒนาแอพ Android<br>
 
-พื้นฐานของ Jetpack Compose คือ Composable Function (ฟังก์ชั่นที่ทำหน้าที่สร้าง UI)<br>
+พื้นฐานของ Jetpack Compose คือ Composable Function (ฟังก์ชั่นที่ทำหน้าที่สร้าง UI)
 ตัวอย่าง Composable Function (ฟังก์ชั่นที่มี @Composable อยู่ด้านบน)<br>
 
+STEP 1 - เริ่มต้นที่ไฟล์ MainActivity.kt<br>
+
 CODE :
+
 ```
      /**
      * Composable สำหรับโครงสร้าง Scaffold และการจัดการ Navigation
@@ -38,8 +39,7 @@ CODE :
     }
 ```
 มี Parameters ส่งเข้าไปใน ToDoListScreen ทั้งหมด 4 Parameters ตามโค้ดด้านบน<br>
-ส่วน Scaffold ใน Jetpack Compose คือ Composable <br>
-ที่ทำหน้าที่เป็นโครงสร้างหลักของหน้าจอตามหลัก Material Design<br> 
+ส่วน Scaffold ใน Jetpack Compose คือ Composable ที่ทำหน้าที่เป็นโครงสร้างหลักของหน้าจอตามหลัก Material Design<br> 
 เพื่อจัดวางองค์ประกอบ UI ที่ใช้บ่อยให้เข้าที่เข้าทางโดยอัตโนมัติ<br>
 
 อธิบาย :
@@ -56,10 +56,7 @@ Link : https://github.com/git-aditep/TodoListJetpackCompose/blob/master/app/src/
 
 STEP 2 - ToDoListScreen.kt
 
-จากโค้ด MainActivity.kt ที่ผ่านมาเราจะเห็นว่ามีการวาง ToDoListScreen() ไว้<br>
-แสดงให้เห็นว่า MainActivity.kt มี Screen ชื่อว่า ToDoListScreen<br>
-ภายใน Screen จะรับคลาส viewModel เข้ามาใช้งาน<br>
-และยังมี Callback Functions ให้ใช้งานอีกด้วย<br>
+จากโค้ด MainActivity.kt ที่ผ่านมาเราจะเห็นว่ามีการวาง ToDoListScreen() ไว้ แสดงให้เห็นว่า MainActivity.kt มี Screen ชื่อว่า ToDoListScreen ภายใน Screen จะรับคลาส viewModel เข้ามาใช้งาน และยังมี Callback Functions ให้ใช้งานอีกด้วย<br>
 
 CODE : 
 ```
@@ -93,8 +90,8 @@ STEP 3 - TaskViewModel.kt ( include DB & State )
 SCREEN : <br>
 val tasks by viewModel.tasks.collectAsState() // รายการงานทั้งหมด
 
-ยกตัวอย่างฟังก์ชั่นอื่นๆเช่น : updateIsCompleted() เป็นฟังก์ชั่นที่อยู่ภายใน ViewModel<br>
-หลังจากนั้นคือการดึง Task งานทั้งหมดมาแสดงเมื่อ init หรือคลาส ViewModel ถูกสร้างขึ้น<br>
+ยกตัวอย่างฟังก์ชั่นอื่นๆเช่น : updateIsCompleted() เป็นฟังก์ชั่นที่อยู่ภายใน ViewModel หลังจากนั้นคือการดึง Task งานทั้งหมดมาแสดงเมื่อ init หรือคลาส ViewModel ถูกสร้างขึ้น<br>
+
 เริ่มต้นอธิบาย ViewModel ด้วย<br>
 
 VIEW MODEL : ตัวแปรของคลาส
